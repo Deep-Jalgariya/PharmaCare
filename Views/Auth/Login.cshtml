@@ -1,0 +1,306 @@
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - PharmaCare Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --medical-primary: #2c7da0;
+            --medical-secondary: #61a5c2;
+            --medical-light: #a9d6e5;
+            --medical-dark: #01497c;
+            --medical-accent: #2a6f97;
+            --medical-success: #2d6a4f;
+            --medical-warning: #b9770e;
+            --medical-danger: #b91c1c;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .login-container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1);
+            border: 1px solid rgba(44, 125, 160, 0.1);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--medical-primary) 0%, var(--medical-dark) 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .pharmacy-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .pharmacy-icon i {
+            color: var(--medical-primary);
+            font-size: 2rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 1.5px solid #e9ecef;
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--medical-primary);
+            box-shadow: 0 0 0 0.2rem rgba(44, 125, 160, 0.15);
+        }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            border: 1.5px solid #e9ecef;
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            color: var(--medical-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--medical-primary);
+            border: none;
+            border-radius: 10px;
+            padding: 0.7rem 1.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--medical-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(44, 125, 160, 0.2);
+        }
+
+        .btn-outline-secondary {
+            border: 1.5px solid #e9ecef;
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            color: #6c757d;
+        }
+
+        .btn-outline-secondary:hover {
+            background-color: #f8f9fa;
+            border-color: #e9ecef;
+            color: var(--medical-primary);
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-danger {
+            background-color: rgba(185, 28, 28, 0.05);
+            color: var(--medical-danger);
+            border-left: 4px solid var(--medical-danger);
+        }
+
+        .brand-text {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .brand-subtitle {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .welcome-text {
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 0.5rem;
+        }
+
+        .text-muted {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .footer-text {
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        .footer-text i {
+            color: var(--medical-primary);
+        }
+
+        /* Media query - Fixed with proper Razor syntax */
+        @@media (max-width: 768px) {
+            .login-card {
+                margin: 1rem;
+            }
+            
+            .login-header {
+                padding: 1.5rem;
+            }
+            
+            .pharmacy-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .pharmacy-icon i {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container login-container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5 col-xl-4">
+                <div class="login-card">
+                    <div class="login-header">
+                        <div class="pharmacy-icon">
+                            <i class="fas fa-pills"></i>
+                        </div>
+                        <h3 class="brand-text">MediCare Pharmacy</h3>
+                        <p class="brand-subtitle">Management System</p>
+                    </div>
+                    
+                    <div class="p-4">
+                        <div class="text-center mb-4">
+                            <h5 class="welcome-text">Welcome Back!</h5>
+                            <p class="text-muted">Please sign in to continue</p>
+                        </div>
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger d-flex align-items-center">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                <span>@ViewBag.Error</span>
+                            </div>
+                        }
+
+                        <form method="post" id="loginForm">
+                            <div class="mb-4">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i>Email Address
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                    <input type="email" class="form-control" id="email" name="email" 
+                                           placeholder="Enter Email address...." required autofocus>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-1"></i>Password
+                                </label>
+                                <div class="input-group">
+                                    <span class="input-group-text">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <input type="password" class="form-control" id="password" name="password" 
+                                           placeholder="Enter passsword...." required>
+                                    <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid mb-4">
+                                <button type="submit" class="btn btn-primary" id="loginBtn">
+                                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div class="text-center">
+                            <p class="footer-text">
+                                <i class="fas fa-shield-alt me-1"></i>
+                                Secure PharmaCare management system
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <small class="footer-text">
+                        &copy; @DateTime.Now.Year PharmaCare Pharmacy. All rights reserved.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Toggle password visibility
+            $('#togglePassword').click(function() {
+                const passwordField = $('#password');
+                const icon = $(this).find('i');
+                
+                if (passwordField.attr('type') === 'password') {
+                    passwordField.attr('type', 'text');
+                    icon.removeClass('fa-eye').addClass('fa-eye-slash');
+                } else {
+                    passwordField.attr('type', 'password');
+                    icon.removeClass('fa-eye-slash').addClass('fa-eye');
+                }
+            });
+            
+            // Form submission with loading state
+            $('#loginForm').submit(function() {
+                const btn = $('#loginBtn');
+                btn.prop('disabled', true);
+                btn.html('<i class="fas fa-spinner fa-spin me-2"></i>Signing In...');
+            });
+            
+            // Focus first input
+            $('#email').focus();
+        });
+    </script>
+</body>
+</html>

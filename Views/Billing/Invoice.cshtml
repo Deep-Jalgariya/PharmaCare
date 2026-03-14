@@ -1,0 +1,310 @@
+@model Sale
+
+@{
+    ViewData["Title"] = "Invoice";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card" id="invoiceCard" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <!-- Card Header - Login page style -->
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div class="d-flex align-items-center">
+                            <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                                <i class="fas fa-file-invoice" style="color: #2c7da0; font-size: 1.5rem;"></i>
+                            </div>
+                            <div>
+                                <h4 class="mb-0 fw-bold">Invoice</h4>
+                                <small style="opacity: 0.9;">Bill Number: @Model.BillNumber</small>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <div style="background: rgba(255, 255, 255, 0.1); padding: 0.5rem 1rem; border-radius: 20px;">
+                                <small>PharmaCare Pharmacy</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Bill Number - Login page alert style -->
+                    <div class="alert mb-4" style="background-color: rgba(44, 125, 160, 0.05); color: #2c7da0; border-left: 4px solid #2c7da0; border-radius: 10px;">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-receipt me-2"></i>
+                            <strong>Bill Number:</strong> @Model.BillNumber
+                            <span class="ms-3"><strong>Date:</strong> @Model.SaleDate.ToString("dd/MM/yyyy HH:mm")</span>
+                            <span class="ms-3"><strong>Cashier:</strong> @Model.User.Name</span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details - Login page alert style -->
+                    @if (!string.IsNullOrEmpty(Model.CustomerName) || !string.IsNullOrEmpty(Model.CustomerPhone))
+                    {
+                        <div class="alert mb-4" style="background-color: rgba(44, 125, 160, 0.05); color: #2c7da0; border-left: 4px solid #2c7da0; border-radius: 10px;">
+                            <h5 class="mb-2" style="color: #2c7da0;">
+                                <i class="fas fa-user-circle me-2"></i>Customer Details
+                            </h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-1" style="color: #495057;">
+                                        <strong style="color: #01497c;">Name:</strong> @(Model.CustomerName ?? "Walk-in Customer")
+                                    </p>
+                                </div>
+                                @if (!string.IsNullOrEmpty(Model.CustomerPhone))
+                                {
+                                    <div class="col-md-6">
+                                        <p class="mb-1" style="color: #495057;">
+                                            <strong style="color: #01497c;">Phone:</strong> @Model.CustomerPhone
+                                        </p>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                    <!-- Items Table - Login page colors -->
+                    <div class="table-responsive mb-4">
+                        <table class="table" style="border: 1px solid #e9ecef; border-radius: 10px;">
+                            <thead style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white;">
+                                <tr>
+                                    <th style="padding: 1rem;">#</th>
+                                    <th style="padding: 1rem;">Medicine</th>
+                                    <th style="padding: 1rem;">Company</th>
+                                    <th style="padding: 1rem;" class="text-end">MRP (₹)</th>
+                                    <th style="padding: 1rem;" class="text-center">Qty</th>
+                                    <th style="padding: 1rem;" class="text-center">GST%</th>
+                                    <th style="padding: 1rem;" class="text-end">GST Amt</th>
+                                    <th style="padding: 1rem;" class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int serialNo = 1;
+                                }
+                                @foreach (var item in Model.SaleItems)
+                                {
+                                    var itemSubtotal = item.Price * item.Quantity;
+                                    var itemGst = (itemSubtotal * item.GST) / 100;
+                                    <tr style="border-bottom: 1px solid #e9ecef;">
+                                        <td style="padding: 1rem;">@serialNo</td>
+                                        <td style="padding: 1rem;">
+                                            <span style="color: #01497c; font-weight: 500;">@item.Medicine.MedicineName</span>
+                                            <br><small class="text-muted">@item.Medicine.Category</small>
+                                        </td>
+                                        <td style="padding: 1rem; color: #495057;">@item.Medicine.CompanyName</td>
+                                        <td style="padding: 1rem;" class="text-end">₹@item.Price.ToString("N2")</td>
+                                        <td style="padding: 1rem;" class="text-center fw-bold">@item.Quantity</td>
+                                        <td style="padding: 1rem;" class="text-center">@item.GST%</td>
+                                        <td style="padding: 1rem;" class="text-end">₹@itemGst.ToString("N2")</td>
+                                        <td style="padding: 1rem;" class="text-end"><span style="color: #2c7da0; font-weight: 600;">₹@item.TotalPrice.ToString("N2")</span></td>
+                                    </tr>
+                                    serialNo++;
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Bill Summary -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            @if (!string.IsNullOrEmpty(Model.Notes))
+                            {
+                                <div class="mb-3" style="background-color: #f8f9fa; padding: 1rem; border-radius: 10px;">
+                                    <strong style="color: #2c7da0;">Notes:</strong>
+                                    <p class="mb-0" style="color: #495057;">@Model.Notes</p>
+                                </div>
+                            }
+                            <div style="background-color: #f8f9fa; padding: 1rem; border-radius: 10px;">
+                                <p class="mb-1" style="color: #495057;">
+                                    <strong style="color: #01497c;">Total Items:</strong> @Model.SaleItems.Sum(si => si.Quantity)
+                                </p>
+                                <p class="mb-1" style="color: #495057;">
+                                    <strong style="color: #01497c;">Payment Mode:</strong> Cash
+                                </p>
+                                <p class="mb-0" style="color: #495057;">
+                                    <strong style="color: #01497c;">Payment Status:</strong> 
+                                    <span style="color: #2d6a4f;">Paid</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 10px;">
+                                <table class="table table-borderless mb-0">
+                                    <tr>
+                                        <th style="color: #495057;">Subtotal:</th>
+                                        <td class="text-end" style="color: #495057;">₹@Model.TotalAmount.ToString("N2")</td>
+                                    </tr>
+                                    <tr>
+                                        <th style="color: #495057;">GST Amount:</th>
+                                        <td class="text-end" style="color: #495057;">₹@Model.GSTAmount.ToString("N2")</td>
+                                    </tr>
+                                    <tr style="border-top: 2px solid #2c7da0;">
+                                        <th style="color: #2c7da0; font-size: 1.2rem;">Grand Total:</th>
+                                        <th class="text-end" style="color: #2c7da0; font-size: 1.2rem;">₹@Model.NetAmount.ToString("N2")</th>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="row mt-4">
+                        <div class="col-12 text-center">
+                            <hr style="border-top: 1px solid #e9ecef;">
+                            <p class="mb-1" style="color: #2c7da0; font-weight: 500;">
+                                <i class="fas fa-heart me-1"></i> Thank you for your business! <i class="fas fa-heart ms-1"></i>
+                            </p>
+                            <p class="mb-0 text-muted small">This is a computer generated invoice</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons - Login page style -->
+            <div class="text-center mt-3 no-print">
+                <div class="d-flex gap-2 justify-content-center">
+                    <button onclick="window.print()" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                        <i class="fas fa-print me-2"></i>Print Invoice
+                    </button>
+                    <a asp-action="CreateBill" class="btn" style="background: linear-gradient(135deg, #2d6a4f 0%, #1e4a36 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                        <i class="fas fa-plus me-2"></i>New Bill
+                    </a>
+                    <a asp-action="SalesList" class="btn" style="background: linear-gradient(135deg, #b9770e 0%, #8e5c0b 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                        <i class="fas fa-list me-2"></i>Sales List
+                    </a>
+                    <a asp-controller="Home" asp-action="Index" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.7rem 1.5rem; color: #2c7da0; font-weight: 500;">
+                        <i class="fas fa-home me-2"></i>Dashboard
+                    </a>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --medical-primary: #2c7da0;
+        --medical-dark: #01497c;
+        --medical-light: #a9d6e5;
+        --medical-bg: #f8f9fa;
+        --medical-border: #e9ecef;
+        --medical-text: #495057;
+        --medical-success: #2d6a4f;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .btn {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(44, 125, 160, 0.2);
+    }
+
+    /* Print styles - Clean and proper */
+    @@media print {
+        /* Hide buttons when printing */
+        .no-print {
+            display: none !important;
+        }
+        
+        /* Remove background and shadows */
+        #invoiceCard {
+            background: white !important;
+            box-shadow: none !important;
+            border: 1px solid #000 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        
+        /* Remove gradient from header */
+        .card-header {
+            background: #f8f9fa !important;
+            color: #000 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Remove gradient from table header */
+        thead {
+            background: #f0f0f0 !important;
+            color: #000 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Reset all colors to black */
+        body, .card, .card-body, .table, th, td, p, h3, h4, h5, span, div {
+            color: #000 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border-color: #000 !important;
+        }
+        
+        /* Ensure borders are black */
+        .table, .table th, .table td, hr, .alert, [style*="border"] {
+            border-color: #000 !important;
+        }
+        
+        /* Keep white background for readability */
+        .card-body, .alert, [style*="background-color"] {
+            background-color: white !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        /* Remove gradients */
+        [style*="linear-gradient"] {
+            background: #f0f0f0 !important;
+        }
+        
+        /* Page margins */
+        @@page {
+            margin: 1cm;
+        }
+        
+        /* Font sizes for print */
+        body {
+            font-size: 12pt;
+            line-height: 1.3;
+        }
+        
+        .table {
+            font-size: 11pt;
+        }
+        
+        /* Ensure tables don't break */
+        table {
+            page-break-inside: avoid;
+        }
+        
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+        
+        thead {
+            display: table-header-group;
+        }
+        
+        tfoot {
+            display: table-footer-group;
+        }
+    }
+    
+    @@media screen {
+        #invoiceCard {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+    }
+</style>

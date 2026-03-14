@@ -1,0 +1,261 @@
+@model IEnumerable<Sale>
+
+@{
+    ViewData["Title"] = "Daily Sales Report";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <!-- Header with Login page style -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 style="color: #2c7da0; font-weight: 700;">
+                        <i class="fas fa-calendar-day me-2" style="color: #2c7da0;"></i>Daily Sales Report
+                    </h4>
+                    <p class="text-muted mb-0 small">View sales details by date</p>
+                </div>
+                <a asp-action="Index" asp-controller="Home" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.7rem 1.5rem; color: #2c7da0; font-weight: 500;">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Date Selection Card - Login page style -->
+            <div class="card mb-4" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1rem 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-calendar" style="color: #2c7da0; font-size: 1rem;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Select Date</h5>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <form method="get" class="row g-3 align-items-end">
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" style="color: #495057;">
+                                <i class="fas fa-calendar-day me-1" style="color: #2c7da0;"></i> Select Date
+                            </label>
+                            <input type="date" class="form-control" id="date" name="date" 
+                                   value="@ViewBag.SelectedDate.ToString("yyyy-MM-dd")"
+                                   style="border: 1.5px solid #e9ecef; border-radius: 10px; padding: 0.7rem 1rem;">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                                <i class="fas fa-search me-2"></i>View Report
+                            </button>
+                        </div>
+                        <div class="col-md-6 text-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="?date=@DateTime.Today.ToString("yyyy-MM-dd")" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.5rem 1rem; color: #2c7da0;">Today</a>
+                                <a href="?date=@DateTime.Today.AddDays(-1).ToString("yyyy-MM-dd")" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.5rem 1rem; color: #2c7da0;">Yesterday</a>
+                                <a href="?date=@DateTime.Today.AddDays(-7).ToString("yyyy-MM-dd")" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.5rem 1rem; color: #2c7da0;">Last Week</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(44, 125, 160, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-rupee-sign" style="color: #2c7da0; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">₹@ViewBag.TotalSales.ToString("N2")</h4>
+                            <p class="mb-0" style="color: #2c7da0; font-weight: 500;">Total Sales</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(45, 106, 79, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-receipt" style="color: #2d6a4f; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">@ViewBag.TotalBills</h4>
+                            <p class="mb-0" style="color: #2d6a4f; font-weight: 500;">Total Bills</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(185, 119, 14, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-percent" style="color: #b9770e; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">₹@ViewBag.TotalGST.ToString("N2")</h4>
+                            <p class="mb-0" style="color: #b9770e; font-weight: 500;">GST Collected</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(44, 125, 160, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-chart-line" style="color: #2c7da0; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">₹@(ViewBag.TotalBills > 0 ? (ViewBag.TotalSales / ViewBag.TotalBills).ToString("N2") : "0.00")</h4>
+                            <p class="mb-0" style="color: #2c7da0; font-weight: 500;">Avg. Bill Value</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Details Card -->
+            <div class="card" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1rem 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-list" style="color: #2c7da0; font-size: 1rem;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Sales Details for @ViewBag.SelectedDate.ToString("dd/MM/yyyy")</h5>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table" style="border: 1px solid #e9ecef; border-radius: 10px;">
+                                <thead style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white;">
+                                    <tr>
+                                        <th style="padding: 1rem;">Time</th>
+                                        <th style="padding: 1rem;">Bill No.</th>
+                                        <th style="padding: 1rem;">Customer</th>
+                                        <th style="padding: 1rem;" class="text-center">Items</th>
+                                        <th style="padding: 1rem;" class="text-end">Subtotal</th>
+                                        <th style="padding: 1rem;" class="text-end">GST</th>
+                                        <th style="padding: 1rem;" class="text-end">Net Amount</th>
+                                        <th style="padding: 1rem;">Cashier</th>
+                                        <th style="padding: 1rem;" class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var sale in Model)
+                                    {
+                                        <tr style="border-bottom: 1px solid #e9ecef;">
+                                            <td style="padding: 1rem; color: #495057;">@sale.SaleDate.ToString("HH:mm")</td>
+                                            <td style="padding: 1rem;">
+                                                <span style="color: #01497c; font-weight: 600;">@sale.BillNumber</span>
+                                            </td>
+                                            <td style="padding: 1rem; color: #495057;">@(sale.CustomerName ?? "Walk-in")</td>
+                                            <td style="padding: 1rem;" class="text-center">
+                                                <span class="badge" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; padding: 0.4rem 0.8rem; border-radius: 20px;">
+                                                    @sale.SaleItems.Sum(si => si.Quantity)
+                                                </span>
+                                            </td>
+                                            <td style="padding: 1rem;" class="text-end">₹@sale.TotalAmount.ToString("N2")</td>
+                                            <td style="padding: 1rem;" class="text-end">₹@sale.GSTAmount.ToString("N2")</td>
+                                            <td style="padding: 1rem;" class="text-end"><strong style="color: #2c7da0;">₹@sale.NetAmount.ToString("N2")</strong></td>
+                                            <td style="padding: 1rem; color: #495057;">@sale.User.Name</td>
+                                            <td style="padding: 1rem;" class="text-center">
+                                                <a asp-controller="Billing" asp-action="Invoice" asp-route-id="@sale.SaleId" 
+                                                   class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 8px; padding: 0.4rem 0.8rem; color: #2c7da0;"
+                                                   title="View Invoice">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <td colspan="4" style="padding: 1rem;"><strong style="color: #01497c;">Total</strong></td>
+                                        <td style="padding: 1rem;" class="text-end"><strong>₹@ViewBag.TotalSales.ToString("N2")</strong></td>
+                                        <td style="padding: 1rem;" class="text-end"><strong>₹@ViewBag.TotalGST.ToString("N2")</strong></td>
+                                        <td style="padding: 1rem;" class="text-end"><strong style="color: #2c7da0;">₹@ViewBag.TotalSales.ToString("N2")</strong></td>
+                                        <td colspan="2" style="padding: 1rem;"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div style="width: 80px; height: 80px; background: rgba(44, 125, 160, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-calendar-times fa-3x" style="color: #2c7da0;"></i>
+                            </div>
+                            <h5 style="color: #01497c;">No sales found</h5>
+                            <p class="text-muted">No sales were made on @ViewBag.SelectedDate.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --medical-primary: #2c7da0;
+        --medical-dark: #01497c;
+        --medical-light: #a9d6e5;
+        --medical-bg: #f8f9fa;
+        --medical-border: #e9ecef;
+        --medical-text: #495057;
+        --medical-success: #2d6a4f;
+        --medical-warning: #b9770e;
+        --medical-danger: #b91c1c;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .form-control:focus {
+        border-color: var(--medical-primary) !important;
+        box-shadow: 0 0 0 0.2rem rgba(44, 125, 160, 0.15) !important;
+        outline: none;
+    }
+
+    .btn {
+        transition: all 0.2s ease;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(44, 125, 160, 0.2);
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .badge {
+        font-weight: 500;
+    }
+
+    /* Card hover effect */
+    .card {
+        transition: all 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 0.5rem;
+        }
+        
+        .card-header {
+            padding: 1.2rem !important;
+        }
+        
+        .table {
+            font-size: 0.9rem;
+        }
+        
+        .d-flex.gap-2 {
+            flex-wrap: wrap;
+        }
+    }
+</style>

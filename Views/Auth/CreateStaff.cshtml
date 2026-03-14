@@ -1,0 +1,347 @@
+@{
+    ViewData["Title"] = "Create Staff Account";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow border-0 rounded">
+                <!-- Card Header with Centered Logo -->
+                <div class="card-header bg-primary text-white py-3 text-center">
+                    <div class="d-flex flex-column align-items-center">
+                        <div class="circle-icon bg-white text-primary mb-2">
+                            <i class="fas fa-user-plus fa-2x"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0 fw-bold">Create New Staff Account</h4>
+                            <p class="mb-0 small opacity-75">Add a new member to your staff team</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            <i class="fas fa-exclamation-circle me-2"></i>
+                            @ViewBag.Error
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fas fa-check-circle me-2"></i>
+                            @ViewBag.Success
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    }
+
+                    <form method="post" id="staffForm" class="needs-validation" novalidate>
+                        <!-- Personal Information Section -->
+                        <div class="mb-4">
+                            <h5 class="text-dark">
+                                <i class="fas fa-user-circle me-2"></i>Personal Information
+                            </h5>
+                            <hr class="mt-2 mb-0">
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="name" name="name" placeholder="Full Name" required>
+                                    <label for="name">
+                                        <i class="fas fa-user text-muted me-1"></i>Full Name *
+                                    </label>
+                                    <div class="invalid-feedback">
+                                        Please enter full name
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+                                    <label for="email">
+                                        <i class="fas fa-envelope text-muted me-1"></i>Email Address *
+                                    </label>
+                                    <div class="invalid-feedback">
+                                        Please enter a valid email address
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Security Section -->
+                        <div class="mb-4 mt-4">
+                            <h5 class="text-dark">
+                                <i class="fas fa-shield-alt me-2"></i>Account Security
+                            </h5>
+                            <hr class="mt-2 mb-0">
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="password" class="form-control" id="password" name="password" 
+                                           placeholder="Password" required minlength="6">
+                                    <label for="password">
+                                        <i class="fas fa-lock text-muted me-1"></i>Password *
+                                    </label>
+                                    <div class="invalid-feedback">
+                                        Password must be at least 6 characters
+                                    </div>
+                                    <div class="form-text">
+                                        <i class="fas fa-info-circle text-info"></i> Minimum 6 characters
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" 
+                                           placeholder="Confirm Password" required minlength="6">
+                                    <label for="confirmPassword">
+                                        <i class="fas fa-lock text-muted me-1"></i>Confirm Password *
+                                    </label>
+                                    <div class="invalid-feedback">
+                                        Please confirm your password
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Strength Indicator -->
+                        <div class="password-strength mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small text-muted">Password Strength:</span>
+                                <span class="badge bg-secondary" id="passwordStrength">Not entered</span>
+                            </div>
+                            <div class="progress" style="height: 5px;">
+                                <div class="progress-bar" id="passwordStrengthBar" role="progressbar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Simple Form Actions - Only buttons simplified -->
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <i class="fas fa-save"></i> Create Account
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </a>
+                            <button type="reset" class="btn btn-light" id="resetBtn">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Simple Card Footer -->
+                <div class="card-footer bg-light py-2">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle me-1 text-primary"></i>
+                        Staff accounts can manage events and view reports.
+                        <span class="badge bg-primary ms-2">Admin Only</span>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .circle-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .form-floating > .form-control:focus ~ label,
+    .form-floating > .form-control:not(:placeholder-shown) ~ label {
+        color: #0d6efd;
+        opacity: 1;
+    }
+    
+    .form-floating > .form-control:focus {
+        border-color: #86b7fe;
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+    }
+    
+    /* Simple button styles */
+    .btn {
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        border-radius: 0.25rem;
+        border: 1px solid transparent;
+    }
+    
+    .btn-primary {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        color: #fff;
+    }
+    
+    .btn-primary:hover {
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+    }
+    
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        color: #fff;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #5c636a;
+        border-color: #565e64;
+    }
+    
+    .btn-light {
+        background-color: #f8f9fa;
+        border-color: #f8f9fa;
+        color: #000;
+    }
+    
+    .btn-light:hover {
+        background-color: #e2e6ea;
+        border-color: #dae0e5;
+    }
+    
+    .form-text {
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+        margin-left: 0.5rem;
+    }
+    
+    .card-header {
+        border-bottom: 1px solid rgba(0,0,0,0.125);
+    }
+    
+    .card-footer {
+        border-top: 1px solid rgba(0,0,0,0.125);
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Form validation
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            Array.prototype.slice.call(forms).forEach(function (form) {
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+                    
+                    // Check if passwords match
+                    var password = document.getElementById('password')
+                    var confirmPassword = document.getElementById('confirmPassword')
+                    
+                    if (password.value !== confirmPassword.value) {
+                        confirmPassword.setCustomValidity('Passwords do not match')
+                        event.preventDefault()
+                        event.stopPropagation()
+                    } else {
+                        confirmPassword.setCustomValidity('')
+                    }
+                    
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            var password = this.value
+            var strengthText = document.getElementById('passwordStrength')
+            var strengthBar = document.getElementById('passwordStrengthBar')
+            
+            if (password.length === 0) {
+                strengthText.textContent = 'Not entered'
+                strengthText.className = 'badge bg-secondary'
+                strengthBar.style.width = '0%'
+                strengthBar.className = 'progress-bar'
+                return
+            }
+            
+            // Calculate strength
+            var strength = 0
+            
+            // Length check
+            if (password.length >= 8) strength += 25
+            else if (password.length >= 6) strength += 15
+            
+            // Contains number
+            if (/\d/.test(password)) strength += 25
+            
+            // Contains lowercase
+            if (/[a-z]/.test(password)) strength += 25
+            
+            // Contains uppercase
+            if (/[A-Z]/.test(password)) strength += 25
+            
+            // Contains special character
+            if (/[!@@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength += 25
+            
+            // Cap at 100
+            strength = Math.min(strength, 100)
+            
+            // Update UI
+            strengthBar.style.width = strength + '%'
+            
+            if (strength < 30) {
+                strengthText.textContent = 'Weak'
+                strengthText.className = 'badge bg-danger'
+                strengthBar.className = 'progress-bar bg-danger'
+            } else if (strength < 60) {
+                strengthText.textContent = 'Medium'
+                strengthText.className = 'badge bg-warning text-dark'
+                strengthBar.className = 'progress-bar bg-warning'
+            } else if (strength < 80) {
+                strengthText.textContent = 'Strong'
+                strengthText.className = 'badge bg-info'
+                strengthBar.className = 'progress-bar bg-info'
+            } else {
+                strengthText.textContent = 'Very Strong'
+                strengthText.className = 'badge bg-success'
+                strengthBar.className = 'progress-bar bg-success'
+            }
+        })
+
+        // Password match checker
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            var password = document.getElementById('password').value
+            var confirmPassword = this.value
+            
+            if (password !== confirmPassword) {
+                this.setCustomValidity('Passwords do not match')
+            } else {
+                this.setCustomValidity('')
+            }
+        })
+
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', function(e) {
+            e.preventDefault()
+            document.getElementById('staffForm').reset()
+            document.getElementById('passwordStrength').textContent = 'Not entered'
+            document.getElementById('passwordStrength').className = 'badge bg-secondary'
+            document.getElementById('passwordStrengthBar').style.width = '0%'
+            document.getElementById('passwordStrengthBar').className = 'progress-bar'
+            document.getElementById('staffForm').classList.remove('was-validated')
+        })
+
+        // Submit button loading state
+        document.getElementById('staffForm').addEventListener('submit', function() {
+            var submitBtn = document.getElementById('submitBtn')
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Creating...'
+            submitBtn.disabled = true
+        })
+    </script>
+}

@@ -1,0 +1,172 @@
+@model Medicine
+
+@{
+    ViewData["Title"] = "Delete Medicine";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(185, 28, 28, 0.1); border: 1px solid rgba(185, 28, 28, 0.1); overflow: hidden;">
+                <!-- Card Header - Delete style with medical theme -->
+                <div class="card-header" style="background: linear-gradient(135deg, #b91c1c 0%, #8a1a1a 100%); padding: 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 50px; height: 50px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem; box-shadow: 0 5px 15px rgba(0,0,0,0.2);">
+                            <i class="fas fa-trash" style="color: #b91c1c; font-size: 1.5rem;"></i>
+                        </div>
+                        <div>
+                            <h4 class="mb-0 fw-bold">Delete Medicine</h4>
+                            <p class="mb-0 small opacity-75">Remove medicine from inventory</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body p-4">
+                    <!-- Warning Alert - Login page style -->
+                    <div class="alert mb-4" style="background-color: rgba(185, 28, 28, 0.05); color: #b91c1c; border-left: 4px solid #b91c1c; border-radius: 10px;">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-exclamation-triangle me-2" style="font-size: 1.2rem;"></i>
+                            <div>
+                                <strong>Warning!</strong> Are you sure you want to delete this medicine? This action cannot be undone.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medicine Details Card -->
+                    <div class="card mb-4" style="border: 1px solid #e9ecef; border-radius: 16px;">
+                        <div class="card-header" style="background-color: #f8f9fa; border-bottom: 1px solid #e9ecef; padding: 1rem;">
+                            <h5 class="mb-0" style="color: #2c7da0;">
+                                <i class="fas fa-pills me-2"></i>Medicine Details
+                            </h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <th style="color: #495057; width: 120px;">Medicine Name:</th>
+                                            <td style="color: #01497c; font-weight: 500;">@Model.MedicineName</td>
+                                        </tr>
+                                        <tr>
+                                            <th style="color: #495057;">Category:</th>
+                                            <td>
+                                                <span class="badge" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; padding: 0.4rem 0.8rem; border-radius: 20px;">
+                                                    @Model.Category
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th style="color: #495057;">Company:</th>
+                                            <td style="color: #495057;">@Model.CompanyName</td>
+                                        </tr>
+                                        <tr>
+                                            <th style="color: #495057;">Current Stock:</th>
+                                            <td>
+                                                <span style="color: #2c7da0; font-weight: 600;">@Model.Quantity units</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-borderless">
+                                        <tr>
+                                            <th style="color: #495057; width: 120px;">Purchase Price:</th>
+                                            <td style="color: #495057;">₹@Model.PurchasePrice.ToString("N2")</td>
+                                        </tr>
+                                        <tr>
+                                            <th style="color: #495057;">MRP:</th>
+                                            <td style="color: #495057;">₹@Model.MRP.ToString("N2")</td>
+                                        </tr>
+                                        <tr>
+                                            <th style="color: #495057;">Expiry Date:</th>
+                                            <td style="color: #495057;">@Model.ExpiryDate.ToString("dd/MM/yyyy")</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons - Login page style -->
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="MedicineId" />
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn" style="background: linear-gradient(135deg, #b91c1c 0%, #8a1a1a 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                                <i class="fas fa-trash me-2"></i> Yes, Delete Medicine
+                            </button>
+                            <a asp-action="Index" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.7rem 1.5rem; color: #2c7da0; font-weight: 500;">
+                                <i class="fas fa-times me-2"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --medical-primary: #2c7da0;
+        --medical-dark: #01497c;
+        --medical-light: #a9d6e5;
+        --medical-bg: #f8f9fa;
+        --medical-border: #e9ecef;
+        --medical-text: #495057;
+        --medical-danger: #b91c1c;
+        --medical-danger-dark: #8a1a1a;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .btn {
+        transition: all 0.2s ease;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(185, 28, 28, 0.2);
+    }
+
+    .btn-outline-primary:hover {
+        box-shadow: 0 4px 12px rgba(44, 125, 160, 0.2);
+    }
+
+    .table td, .table th {
+        padding: 0.75rem 0;
+        border: none;
+    }
+
+    .badge {
+        font-weight: 500;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .container {
+            padding: 0.5rem;
+        }
+        
+        .card-header {
+            padding: 1.2rem !important;
+        }
+        
+        .d-flex.gap-2 {
+            flex-direction: column;
+        }
+        
+        .d-flex.gap-2 .btn {
+            width: 100%;
+        }
+        
+        .table td, .table th {
+            padding: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+    }
+</style>

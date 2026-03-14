@@ -1,0 +1,377 @@
+@model IEnumerable<Medicine>
+
+@{
+    ViewData["Title"] = "Stock Report";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <!-- Header with Login page style -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 style="color: #2c7da0; font-weight: 700;">
+                        <i class="fas fa-boxes me-2" style="color: #2c7da0;"></i>Stock Report
+                    </h4>
+                    <p class="text-muted mb-0 small">Complete inventory overview with stock status</p>
+                </div>
+                <a asp-action="Index" asp-controller="Home" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.7rem 1.5rem; color: #2c7da0; font-weight: 500;">
+                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+
+            <!-- Filters Card - Login page style -->
+            <div class="card mb-4" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1rem 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-filter" style="color: #2c7da0; font-size: 1rem;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Filter Options</h5>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <form method="get" class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold" style="color: #495057;">
+                                <i class="fas fa-tags me-1" style="color: #2c7da0;"></i> Category
+                            </label>
+                            <select class="form-select" name="category" style="border: 1.5px solid #e9ecef; border-radius: 10px; padding: 0.7rem 1rem;">
+                                <option value="">All Categories</option>
+                                @if (ViewBag.Categories != null)
+                                {
+                                    @foreach (var cat in ViewBag.Categories as List<string>)
+                                    {
+                                        <option value="@cat" selected="@(ViewBag.Category == cat)">@cat</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold" style="color: #495057;">
+                                <i class="fas fa-chart-bar me-1" style="color: #2c7da0;"></i> Stock Status
+                            </label>
+                            <select class="form-select" name="stockStatus" style="border: 1.5px solid #e9ecef; border-radius: 10px; padding: 0.7rem 1rem;">
+                                <option value="">All Status</option>
+                                <option value="low" selected="@(ViewBag.StockStatus == "low")">Low Stock</option>
+                                <option value="out" selected="@(ViewBag.StockStatus == "out")">Out of Stock</option>
+                                <option value="expired" selected="@(ViewBag.StockStatus == "expired")">Expired</option>
+                                <option value="expiring" selected="@(ViewBag.StockStatus == "expiring")">Expiring Soon</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                                <i class="fas fa-search me-2"></i>Filter
+                            </button>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="@Url.Action("StockReport")" class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 10px; padding: 0.5rem 1rem; color: #2c7da0;">Clear Filters</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(44, 125, 160, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-pills" style="color: #2c7da0; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">@ViewBag.TotalMedicines</h4>
+                            <p class="mb-0" style="color: #2c7da0; font-weight: 500;">Total Medicines</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(45, 106, 79, 0.1); border: 1px solid rgba(45, 106, 79, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(45, 106, 79, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-rupee-sign" style="color: #2d6a4f; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">₹@ViewBag.TotalStockValue.ToString("N2")</h4>
+                            <p class="mb-0" style="color: #2d6a4f; font-weight: 500;">Stock Value</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(185, 119, 14, 0.1); border: 1px solid rgba(185, 119, 14, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(185, 119, 14, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-exclamation-triangle" style="color: #b9770e; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">@ViewBag.LowStockCount</h4>
+                            <p class="mb-0" style="color: #b9770e; font-weight: 500;">Low Stock</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(185, 28, 28, 0.1); border: 1px solid rgba(185, 28, 28, 0.1); overflow: hidden;">
+                        <div class="card-body text-center p-4">
+                            <div style="width: 50px; height: 50px; background: rgba(185, 28, 28, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-calendar-times" style="color: #b91c1c; font-size: 1.5rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-1" style="color: #01497c;">@ViewBag.ExpiredCount</h4>
+                            <p class="mb-0" style="color: #b91c1c; font-weight: 500;">Expired</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stock Details Card -->
+            <div class="card" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1rem 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-list" style="color: #2c7da0; font-size: 1rem;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Medicine Inventory Details</h5>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table" style="border: 1px solid #e9ecef; border-radius: 10px;">
+                                <thead style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white;">
+                                    <tr>
+                                        <th style="padding: 1rem;">Medicine Name</th>
+                                        <th style="padding: 1rem;">Category</th>
+                                        <th style="padding: 1rem;">Company</th>
+                                        <th style="padding: 1rem;" class="text-end">Purchase Price</th>
+                                        <th style="padding: 1rem;" class="text-end">Selling Price</th>
+                                        <th style="padding: 1rem;" class="text-center">Stock Qty</th>
+                                        <th style="padding: 1rem;">Expiry Date</th>
+                                        <th style="padding: 1rem;" class="text-center">Status</th>
+                                        <th style="padding: 1rem;" class="text-center">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var medicine in Model)
+                                    {
+                                        string statusClass = "";
+                                        string statusText = "";
+                                        string statusIcon = "";
+                                        
+                                        if (medicine.Quantity == 0)
+                                        {
+                                            statusClass = "bg-danger";
+                                            statusText = "Out of Stock";
+                                            statusIcon = "fas fa-times-circle";
+                                        }
+                                        else if (medicine.Quantity <= 10)
+                                        {
+                                            statusClass = "bg-warning";
+                                            statusText = "Low Stock";
+                                            statusIcon = "fas fa-exclamation-triangle";
+                                        }
+                                        else
+                                        {
+                                            statusClass = "bg-success";
+                                            statusText = "In Stock";
+                                            statusIcon = "fas fa-check-circle";
+                                        }
+
+                                        string rowClass = "";
+                                        if (medicine.IsExpired)
+                                        {
+                                            rowClass = "table-danger";
+                                        }
+                                        else if (medicine.IsExpiringSoon)
+                                        {
+                                            rowClass = "table-warning";
+                                        }
+                                        else if (medicine.IsLowStock)
+                                        {
+                                            rowClass = "table-info";
+                                        }
+
+                                        <tr class="@rowClass" style="border-bottom: 1px solid #e9ecef;">
+                                            <td style="padding: 1rem;">
+                                                <div>
+                                                    <strong style="color: #01497c;">@medicine.MedicineName</strong>
+                                                    @if (medicine.IsExpired)
+                                                    {
+                                                        <br><small class="text-danger"><i class="fas fa-exclamation-circle"></i> Expired</small>
+                                                    }
+                                                    else if (medicine.IsExpiringSoon)
+                                                    {
+                                                        <br><small class="text-warning"><i class="fas fa-clock"></i> Expiring Soon</small>
+                                                    }
+                                                </div>
+                                            </td>
+                                            <td style="padding: 1rem; color: #495057;">@medicine.Category</td>
+                                            <td style="padding: 1rem; color: #495057;">@medicine.CompanyName</td>
+                                            <td style="padding: 1rem;" class="text-end">₹@medicine.PurchasePrice.ToString("N2")</td>
+                                            <td style="padding: 1rem;" class="text-end">₹@medicine.MRP.ToString("N2")</td>
+                                            <td style="padding: 1rem;" class="text-center">
+                                                <span class="fw-bold" style="color: @(medicine.Quantity == 0 ? "#b91c1c" : medicine.Quantity <= 10 ? "#b9770e" : "#2d6a4f");">
+                                                    @medicine.Quantity
+                                                </span>
+                                            </td>
+                                            <td style="padding: 1rem;">
+                                                <span style="color: @(medicine.IsExpired ? "#b91c1c" : medicine.IsExpiringSoon ? "#b9770e" : "#495057");">
+                                                    @medicine.ExpiryDate.ToString("dd/MM/yyyy")
+                                                </span>
+                                            </td>
+                                            <td style="padding: 1rem;" class="text-center">
+                                                <span class="badge @statusClass" style="padding: 0.4rem 0.8rem; border-radius: 20px; color: white;">
+                                                    <i class="@statusIcon me-1"></i>@statusText
+                                                </span>
+                                            </td>
+                                            <td style="padding: 1rem;" class="text-center">
+                                                <div class="d-flex justify-content-center gap-2">
+                                                    
+                                                    <a asp-controller="Medicines" asp-action="Details" asp-route-id="@medicine.MedicineId"
+                                                    class="btn btn-sm"
+                                                    style="border: 1.5px solid #2c7da0; background: white; border-radius: 8px; padding: 0.4rem 0.8rem; color: #2c7da0;"
+                                                    title="View Details">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+
+                                                    @if (Context.Session.GetString("UserRole") == "Admin")
+                                                    {
+                                                        <a asp-controller="Medicines" asp-action="Edit" asp-route-id="@medicine.MedicineId"
+                                                        class="btn btn-sm"
+                                                        style="border: 1.5px solid #b9770e; background: white; border-radius: 8px; padding: 0.4rem 0.8rem; color: #b9770e;"
+                                                        title="Edit Medicine">
+                                                            <i class="fas fa-edit"></i>
+                                                        </a>
+                                                    }
+
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div style="width: 80px; height: 80px; background: rgba(44, 125, 160, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-pills fa-3x" style="color: #2c7da0;"></i>
+                            </div>
+                            <h5 style="color: #01497c;">No medicines found</h5>
+                            <p class="text-muted">No medicines match the selected filters</p>
+                            <a asp-controller="Medicines" asp-action="Create" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                                <i class="fas fa-plus me-2"></i>Add First Medicine
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --medical-primary: #2c7da0;
+        --medical-dark: #01497c;
+        --medical-light: #a9d6e5;
+        --medical-bg: #f8f9fa;
+        --medical-border: #e9ecef;
+        --medical-text: #495057;
+        --medical-success: #2d6a4f;
+        --medical-warning: #b9770e;
+        --medical-danger: #b91c1c;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--medical-primary) !important;
+        box-shadow: 0 0 0 0.2rem rgba(44, 125, 160, 0.15) !important;
+        outline: none;
+    }
+
+    .btn {
+        transition: all 0.2s ease;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(44, 125, 160, 0.2);
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+    }
+
+    .badge {
+        font-weight: 500;
+    }
+
+    /* Card hover effect */
+    .card {
+        transition: all 0.2s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Status row highlighting */
+    .table-danger {
+        background: linear-gradient(135deg, rgba(185, 28, 28, 0.1) 0%, rgba(153, 27, 27, 0.02) 100%);
+    }
+
+    .table-warning {
+        background: linear-gradient(135deg, rgba(185, 119, 14, 0.1) 0%, rgba(146, 64, 14, 0.02) 100%);
+    }
+
+    .table-info {
+        background: linear-gradient(135deg, rgba(44, 125, 160, 0.1) 0%, rgba(1, 73, 124, 0.02) 100%);
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 0.5rem;
+        }
+        
+        .card-header {
+            padding: 1.2rem !important;
+        }
+        
+        .table {
+            font-size: 0.9rem;
+        }
+        
+        .d-flex.gap-2 {
+            flex-wrap: wrap;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+        }
+        
+        .btn-group .btn {
+            margin-bottom: 0.25rem;
+        }
+    }
+        }
+        
+        .d-flex.gap-2 {
+            flex-wrap: wrap;
+        }
+        
+        .btn-group {
+            flex-direction: column;
+        }
+        
+        .btn-group .btn {
+            margin-bottom: 0.25rem;
+        }
+    }
+</style>

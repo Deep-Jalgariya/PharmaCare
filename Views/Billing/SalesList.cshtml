@@ -1,0 +1,241 @@
+@model IEnumerable<Sale>
+
+@{
+    ViewData["Title"] = "Sales List";
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <!-- Header with Login page style -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 style="color: #2c7da0; font-weight: 700;">
+                        <i class="fas fa-receipt me-2" style="color: #2c7da0;"></i>Sales List
+                    </h4>
+                    <p class="text-muted mb-0 small">Manage and view all pharmacy sales</p>
+                </div>
+                <a asp-action="CreateBill" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem; font-weight: 500;">
+                    <i class="fas fa-plus me-2"></i>New Bill
+                </a>
+            </div>
+
+            <!-- Search and Filter Card - Login page style -->
+            <div class="card mb-4" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1rem 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-search" style="color: #2c7da0; font-size: 1rem;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Search Filters</h5>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold" style="color: #495057;">
+                                <i class="fas fa-calendar me-1" style="color: #2c7da0;"></i> From Date
+                            </label>
+                            <input type="date" class="form-control" id="fromDate" name="fromDate" value="@ViewBag.FromDate"
+                                   style="border: 1.5px solid #e9ecef; border-radius: 10px; padding: 0.6rem 1rem;">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold" style="color: #495057;">
+                                <i class="fas fa-calendar me-1" style="color: #2c7da0;"></i> To Date
+                            </label>
+                            <input type="date" class="form-control" id="toDate" name="toDate" value="@ViewBag.ToDate"
+                                   style="border: 1.5px solid #e9ecef; border-radius: 10px; padding: 0.6rem 1rem;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold" style="color: #495057;">
+                                <i class="fas fa-receipt me-1" style="color: #2c7da0;"></i> Bill Number
+                            </label>
+                            <input type="text" class="form-control" id="billNumber" name="billNumber" 
+                                   value="@ViewBag.BillNumber" placeholder="Search by bill number"
+                                   style="border: 1.5px solid #e9ecef; border-radius: 10px; padding: 0.6rem 1rem;">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label" style="color: #495057;">&nbsp;</label>
+                            <div class="d-grid">
+                                <button type="submit" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.6rem 1.5rem; font-weight: 500;">
+                                    <i class="fas fa-search me-2"></i>Search
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sales Table Card - Login page style -->
+            <div class="card" style="border-radius: 16px; box-shadow: 0 10px 40px rgba(44, 125, 160, 0.1); border: 1px solid rgba(44, 125, 160, 0.1); overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); padding: 1rem 1.5rem; color: white; border: none;">
+                    <div class="d-flex align-items-center">
+                        <div style="width: 35px; height: 35px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
+                            <i class="fas fa-list" style="color: #2c7da0; font-size: 1rem;"></i>
+                        </div>
+                        <h5 class="mb-0 fw-bold">Sales Records</h5>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    @if (Model.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover" style="border: 1px solid #e9ecef; border-radius: 10px;">
+                                <thead style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white;">
+                                    <tr>
+                                        <th style="padding: 1rem;">Bill Number</th>
+                                        <th style="padding: 1rem;">Date & Time</th>
+                                        <th style="padding: 1rem;">Customer</th>
+                                        <th style="padding: 1rem;" class="text-end">Subtotal</th>
+                                        <th style="padding: 1rem;" class="text-end">GST</th>
+                                        <th style="padding: 1rem;" class="text-end">Net Amount</th>
+                                        <th style="padding: 1rem;">Cashier</th>
+                                        <th style="padding: 1rem;" class="text-center">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var sale in Model)
+                                    {
+                                        <tr style="border-bottom: 1px solid #e9ecef;">
+                                            <td style="padding: 1rem;">
+                                                <span style="color: #01497c; font-weight: 600;">@sale.BillNumber</span>
+                                            </td>
+                                            <td style="padding: 1rem;">
+                                                <span style="color: #495057;">@sale.SaleDate.ToString("dd/MM/yyyy")</span>
+                                                <br><small class="text-muted">@sale.SaleDate.ToString("HH:mm")</small>
+                                            </td>
+                                            <td style="padding: 1rem;">
+                                                @if (!string.IsNullOrEmpty(sale.CustomerName))
+                                                {
+                                                    <span style="color: #01497c; font-weight: 500;">@sale.CustomerName</span>
+                                                    @if (!string.IsNullOrEmpty(sale.CustomerPhone))
+                                                    {
+                                                        <br><small class="text-muted">@sale.CustomerPhone</small>
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Walk-in Customer</span>
+                                                }
+                                            </td>
+                                            
+                                            <td style="padding: 1rem;" class="text-end">₹@sale.TotalAmount.ToString("N2")</td>
+                                            <td style="padding: 1rem;" class="text-end">₹@sale.GSTAmount.ToString("N2")</td>
+                                            <td style="padding: 1rem;" class="text-end"><strong style="color: #2c7da0;">₹@sale.NetAmount.ToString("N2")</strong></td>
+                                            <td style="padding: 1rem;">@sale.User.Name</td>
+                                            <td style="padding: 1rem;" class="text-center">
+                                                <div class="btn-group btn-group-sm">
+                                                    <a asp-action="Invoice" asp-route-id="@sale.SaleId" 
+                                                       class="btn" style="border: 1.5px solid #2c7da0; background: white; border-radius: 8px; padding: 0.4rem 0.8rem; color: #2c7da0; margin-right: 0.5rem;"
+                                                       title="View Invoice">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a asp-action="Invoice" asp-route-id="@sale.SaleId" 
+                                                       class="btn" style="border: 1.5px solid #2d6a4f; background: white; border-radius: 8px; padding: 0.4rem 0.8rem; color: #2d6a4f;"
+                                                       title="Print Invoice" target="_blank">
+                                                        <i class="fas fa-print"></i>
+                                                    </a>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                                <tfoot style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <td colspan="3" style="padding: 1rem;">
+                                            <strong style="color: #01497c;">Total (@Model.Count() bills)</strong>
+                                        </td>
+                                        <td style="padding: 1rem;" class="text-end"><strong>₹@Model.Sum(s => s.TotalAmount).ToString("N2")</strong></td>
+                                        <td style="padding: 1rem;" class="text-end"><strong>₹@Model.Sum(s => s.GSTAmount).ToString("N2")</strong></td>
+                                        <td style="padding: 1rem;" class="text-end"><strong style="color: #2c7da0;">₹@Model.Sum(s => s.NetAmount).ToString("N2")</strong></td>
+                                        <td colspan="2" style="padding: 1rem;"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-5">
+                            <div style="width: 80px; height: 80px; background: rgba(44, 125, 160, 0.05); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+                                <i class="fas fa-receipt fa-3x" style="color: #2c7da0;"></i>
+                            </div>
+                            <h5 style="color: #01497c;">No sales found</h5>
+                            <p class="text-muted mb-3">No sales match your search criteria.</p>
+                            <a asp-action="CreateBill" class="btn" style="background: linear-gradient(135deg, #2c7da0 0%, #01497c 100%); color: white; border: none; border-radius: 10px; padding: 0.7rem 1.5rem;">
+                                <i class="fas fa-plus me-2"></i>Create First Bill
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    :root {
+        --medical-primary: #2c7da0;
+        --medical-dark: #01497c;
+        --medical-light: #a9d6e5;
+        --medical-bg: #f8f9fa;
+        --medical-border: #e9ecef;
+        --medical-text: #495057;
+        --medical-success: #2d6a4f;
+    }
+
+    body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+
+    .form-control:focus {
+        border-color: var(--medical-primary) !important;
+        box-shadow: 0 0 0 0.2rem rgba(44, 125, 160, 0.15) !important;
+        outline: none;
+    }
+
+    .btn {
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(44, 125, 160, 0.2);
+    }
+
+    .table th {
+        font-weight: 500;
+    }
+
+    .table td {
+        vertical-align: middle;
+    }
+
+    /* Hover effect for table rows */
+    .table tbody tr:hover {
+        background-color: rgba(44, 125, 160, 0.02);
+    }
+
+    /* Badge style */
+    .badge {
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+    }
+
+    /* Responsive */
+    @@media (max-width: 768px) {
+        .container-fluid {
+            padding: 0.5rem;
+        }
+        
+        .table {
+            font-size: 0.9rem;
+        }
+        
+        .btn-group .btn {
+            padding: 0.3rem 0.6rem;
+        }
+    }
+</style>
